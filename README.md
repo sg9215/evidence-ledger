@@ -118,7 +118,7 @@ evidence-ledger/
 ├── examples/
 │   ├── clean-report.md       # passing example on a real topic
 │   └── failing-report.md     # annotated 12-error example
-└── .github/workflows/ci.yml  # Python 3.9-3.13 matrix
+└── .github/workflows/ci.yml  # Python 3.11-3.14 matrix
 ```
 
 `ledger.py` has three layers, each pure and independently testable:
@@ -159,7 +159,10 @@ python scripts/selftest.py
 boundary conditions (BOM, CRLF, caps), tool errors (missing, empty,
 binary, oversized, unreadable), prompt-injection bait (inert data),
 credential-leak checks, static security guarantees, output schemas,
-idempotency and init behavior. CI runs the suite on Python 3.9-3.13.
+idempotency and init behavior. CI runs the suite on Python 3.11-3.14. The code is written
+to stay 3.9-compatible, but 3.9 and 3.10 are EOL and no
+longer installable on current GitHub runners, so CI cannot
+verify them.
 
 ## Installation
 
@@ -184,6 +187,10 @@ design.
 - `http://` (non-TLS) sources are rejected by policy; DOIs are
   accepted unvalidated (structure only).
 - The linter does not fetch or resolve sources (see Security model).
+- CI covers Python 3.11-3.14; 3.9/3.10 compatibility is enforced
+  by code review (no post-3.9 syntax or stdlib usage) but cannot
+  be executed on current GitHub runners, which dropped EOL
+  Python versions.
 
 ## License
 
