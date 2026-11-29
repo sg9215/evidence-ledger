@@ -23,8 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ecosystem.
 - `examples/failing-report.md`: annotated example failing with 12
   errors and 2 warnings.
-- CI workflow: Python 3.9-3.13 matrix running the self-test suite and
-  both examples.
+- CI workflow: Python 3.11-3.14 matrix running the self-test
+  suite and both examples (3.9/3.10 are EOL and no longer provided
+  by current GitHub runners; the code itself remains 3.9-compatible
+  by construction).
 - MIT license, README with security model and known limitations.
 
 ### Security

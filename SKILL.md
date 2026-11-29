@@ -80,7 +80,8 @@ Worked examples: `examples/clean-report.md` (passes),
 
 - The linter is offline and deterministic: it never fetches URLs,
   never runs code from the document, uses only the Python standard
-  library, and works on Python 3.9+.
+  library, and is written for Python 3.9+ (CI verifies 3.11-3.14;
+  EOL 3.9/3.10 cannot be executed on current GitHub runners).
 - Never delete a claim marker to make the linter pass. Either source
   the claim, downgrade its status honestly, or remove the claim from
   the text too.
