@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Adversarial self-test (83 tests)
+        run: python scripts/selftest.py
+      - name: Lint the passing example (must exit 0)
+        run: python scripts/ledger.py lint examples/clean-report.md
+      - name: Lint the failing example (must exit 1)
+        run: |
+          set +e
+          python scripts/ledger.py lint examples/failing-report.md
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit 1, got $code"; exit 1
+          fi
